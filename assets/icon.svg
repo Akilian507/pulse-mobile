@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pulse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#06090f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b6ff3d"/>
+      <stop offset="1" stop-color="#37e6c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#b6ff3d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b6ff3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="190" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#1d2a3f" stroke-width="18"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#line)" stroke-width="18" stroke-linecap="round" stroke-dasharray="760 296" transform="rotate(-96 256 256)"/>
+  <path d="M118 268h62l30-74 52 148 34-92 24 46h74" fill="none" stroke="url(#line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="268" r="11" fill="#b6ff3d"/>
+  <circle cx="394" cy="296" r="11" fill="#37e6c8"/>
+</svg>

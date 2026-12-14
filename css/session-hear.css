@@ -1,0 +1,149 @@
+/* Pulse Sports — workout session and hands-free hear mode */
+
+.session-overlay,
+.hear-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background:
+    radial-gradient(90% 80% at 50% -10%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 58%),
+    var(--bg);
+  animation: fadeIn 0.25s ease;
+}
+.session-overlay { padding: 18px; overflow: auto; }
+.session-shell {
+  width: min(880px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: min(720px, 100%);
+}
+.session-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.session-title-wrap { min-width: 0; }
+.session-eyebrow { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim); font-weight: 750; }
+.session-title { font-size: clamp(19px, 3vw, 26px); font-weight: 800; letter-spacing: -0.025em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.session-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 0;
+  text-align: center;
+}
+.session-orb { position: relative; width: min(78vw, 360px); aspect-ratio: 1; display: grid; place-items: center; }
+.session-orb svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.session-ring-bg { fill: none; stroke: color-mix(in srgb, var(--text) 8%, transparent); stroke-width: 6; }
+.session-ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 55%, transparent));
+  transition: stroke-dashoffset 0.2s linear, stroke 0.3s ease;
+}
+.session-orb.rest .session-ring-fg { stroke: var(--cyan); filter: drop-shadow(0 0 12px color-mix(in srgb, var(--cyan) 55%, transparent)); }
+.session-orb.prepare .session-ring-fg { stroke: var(--orange); }
+.session-time { font-size: clamp(54px, 12vw, 100px); font-weight: 820; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+.session-phase { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 2px; }
+.session-phase .icon { width: 46px; height: 46px; color: var(--accent); opacity: 0.85; }
+.session-phase small { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); font-weight: 750; }
+.session-exercise { font-size: clamp(18px, 2.6vw, 24px); font-weight: 780; letter-spacing: -0.02em; max-width: 34ch; }
+.session-note { color: var(--muted); font-size: 12.5px; max-width: 52ch; min-height: 1.2em; }
+.session-progress { width: min(560px, 100%); display: flex; flex-direction: column; gap: 6px; }
+.session-progress-track { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; }
+.session-progress-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.4s ease; }
+.session-progress-label { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); font-weight: 650; }
+.session-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(560px, 100%); }
+.session-stat { padding: 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.session-stat span { display: block; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); font-weight: 750; }
+.session-stat strong { display: block; font-size: 19px; font-weight: 780; font-variant-numeric: tabular-nums; margin-top: 2px; letter-spacing: -0.02em; }
+.session-stat strong small { font-size: 10px; color: var(--muted); font-weight: 600; }
+.session-controls { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 6px 0 4px; }
+.session-controls .main-play { width: 68px; height: 68px; min-height: 68px; border-radius: 22px; box-shadow: 0 16px 38px -14px color-mix(in srgb, var(--accent) 70%, transparent); }
+.session-controls .main-play .icon { width: 28px; height: 28px; }
+.session-upnext { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 13px; border: 1px dashed var(--border-strong); color: var(--muted); font-size: 12px; width: min(560px, 100%); }
+.session-upnext .icon { width: 16px; height: 16px; color: var(--dim); flex: none; }
+.session-upnext strong { color: var(--text); font-weight: 650; margin-left: 2px; }
+.session-footer { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding-bottom: var(--safe-bottom); }
+
+/* Hear mode */
+
+.hear-overlay { padding: 20px; }
+.hear-shell {
+  width: min(760px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: min(660px, 100%);
+  padding: 22px;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background:
+    radial-gradient(80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+    color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+.hear-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hear-core { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.hear-orb-wrap { position: relative; display: grid; place-items: center; width: min(64vw, 260px); aspect-ratio: 1; }
+.hear-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 66%);
+  animation: hearHalo 3.2s ease-in-out infinite;
+}
+@keyframes hearHalo {
+  0%, 100% { transform: scale(0.94); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.hear-orb {
+  position: relative;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background:
+    radial-gradient(60% 60% at 32% 28%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%),
+    var(--bg-2);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  box-shadow: 0 0 60px -10px color-mix(in srgb, var(--accent) 45%, transparent) inset;
+  transition: transform 0.2s ease;
+}
+.hear-orb .icon { width: 44px; height: 44px; }
+.hear-orb.listening { animation: hearListen 1.4s ease-in-out infinite; }
+@keyframes hearListen {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.hear-eq { display: flex; align-items: flex-end; gap: 5px; height: 38px; }
+.hear-eq i { width: 6px; border-radius: 3px; background: var(--accent); height: 25%; transition: height 0.12s ease; }
+.hear-overlay.speaking .hear-eq i { animation: hearBars 0.7s ease-in-out infinite alternate; }
+.hear-overlay.speaking .hear-eq i:nth-child(2) { animation-delay: -0.25s; }
+.hear-overlay.speaking .hear-eq i:nth-child(3) { animation-delay: -0.45s; }
+.hear-overlay.speaking .hear-eq i:nth-child(4) { animation-delay: -0.12s; }
+@keyframes hearBars { from { height: 18%; } to { height: 100%; } }
+.hear-status { font-size: 11px; font-weight: 750; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.hear-status strong { color: var(--accent); }
+.hear-caption { font-size: clamp(16px, 2.4vw, 21px); font-weight: 650; line-height: 1.45; max-width: 40ch; min-height: 3em; letter-spacing: -0.01em; }
+.hear-info { font-size: 12px; color: var(--muted); max-width: 46ch; line-height: 1.5; }
+.hear-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; width: min(520px, 100%); }
+.hear-stat { padding: 11px; border-radius: 13px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--border); }
+.hear-stat span { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); font-weight: 750; }
+.hear-stat strong { display: block; font-size: 17px; font-weight: 780; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.hear-commands { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.hear-cmd { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 10.5px; font-weight: 650; }
+.hear-cmd strong { color: var(--accent); font-weight: 750; }
+.hear-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-bottom: var(--safe-bottom); }
+.hear-note { font-size: 10.5px; color: var(--dim); max-width: 50ch; margin: 0 auto; line-height: 1.5; }
+.hear-warning { font-size: 11px; color: var(--orange); }

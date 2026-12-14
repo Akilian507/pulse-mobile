@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="lime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Pulse is a complete sports app: steps, workouts, training plans, timers, music, nutrition, GPS runs, heart-rate support and a hands-free voice coach." />
+  <meta name="theme-color" content="#06090f" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pulse" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <title>Pulse - Sports &amp; Training</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4l2.2-6.2L13 18l2.4-6h6.1"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9.4 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 8.5L9 3.5 6 12H2"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.8l2.4 1.6M9.5 2h5M12 2v2.2M18.8 6.2l1.2-1.2M5.2 6.2 4 5"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 10h8M8 14h8M8 18h5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-3M12 16V8M17 16v-5"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19.5 12Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M19 5 9 12l10 7Z" fill="currentColor" stroke="none"/><path d="M5 5v14"/></symbol>
+      <symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24"><path d="m12 2.7 5.7 5.7a8 8 0 1 1-11.4 0Z"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 8l5-5 5 5M12 3v12"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></symbol>
+      <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11L12 23V1l5.5 5.5-11 11"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
+      <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M3 8.5v7M17.5 6.5v11M21 8.5v7M6.5 12h11"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-footsteps" viewBox="0 0 24 24"><path d="M4 16c0-2.2.8-4 2.5-4S9 13.8 9 16c0 1.7-.4 3-2.5 3S4 17.7 4 16Z"/><path d="M7 9c-.8-1.2-1-2.8-.5-4.2C7 3.4 8.7 3 9.4 4.3c.6 1.2 0 3-.6 4.2-.5.9-1.3 1.4-1.8.5Z"/><path d="M15 20c0-2.2.8-4 2.5-4s2.5 1.8 2.5 4c0 1.7-.4 3-2.5 3S15 21.7 15 20Z"/><path d="M18 13c-.8-1.2-1-2.8-.5-4.2.5-1.4 2.2-1.8 2.9-.5.6 1.2 0 3-.6 4.2-.5.9-1.3 1.4-1.8.5Z"/></symbol>
+      <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-blob ambient-blob-a"></span>
+    <span class="ambient-blob ambient-blob-b"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#/home" aria-label="Pulse home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-pulse"></use></svg></span>
+      <span class="brand-text"><strong>PULSE</strong><small>MOVE. TRACK. LIVE.</small></span>
+    </a>
+
+    <nav class="side-nav">
+      <a class="nav-item" data-nav="home" href="#/home"><svg class="icon"><use href="#i-home"></use></svg><span>Home</span></a>
+      <a class="nav-item" data-nav="activity" href="#/activity"><svg class="icon"><use href="#i-activity"></use></svg><span>Activity</span></a>
+      <a class="nav-item" data-nav="timer" href="#/timer"><svg class="icon"><use href="#i-timer"></use></svg><span>Timer</span></a>
+      <a class="nav-item" data-nav="plans" href="#/plans"><svg class="icon"><use href="#i-clipboard"></use></svg><span>Training plans</span></a>
+      <a class="nav-item" data-nav="music" href="#/music"><svg class="icon"><use href="#i-music"></use></svg><span>Music</span></a>
+      <a class="nav-item" data-nav="nutrition" href="#/nutrition"><svg class="icon"><use href="#i-leaf"></use></svg><span>Nutrition</span></a>
+      <a class="nav-item" data-nav="stats" href="#/stats"><svg class="icon"><use href="#i-chart"></use></svg><span>Statistics</span></a>
+      <a class="nav-item" data-nav="settings" href="#/settings"><svg class="icon"><use href="#i-settings"></use></svg><span>Settings</span></a>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-hear-card">
+      <div class="sidebar-hear-copy">
+        <svg class="icon"><use href="#i-headphones"></use></svg>
+        <div><strong>Hear mode</strong><span>Eyes-free coaching</span></div>
+      </div>
+      <button class="btn btn-primary btn-block" data-action="open-hear" type="button">Turn on</button>
+    </div>
+
+    <div class="sidebar-profile" id="sidebar-profile"></div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="mobile-brand" href="#/home" aria-label="Pulse home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-pulse"></use></svg></span>
+        <strong>PULSE</strong>
+      </a>
+      <div class="topbar-heading">
+        <span class="eyebrow" id="topbar-date">Today</span>
+        <h2 id="topbar-title">Dashboard</h2>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="focus-pill" id="focus-pill" data-action="focus-pill" type="button" hidden>
+        <span class="focus-pill-dot"></span>
+        <span class="focus-pill-text">Timer</span>
+        <span class="focus-pill-time">00:00</span>
+      </button>
+      <button class="icon-btn" data-action="toggle-theme" aria-label="Toggle color theme" title="Toggle theme" type="button">
+        <svg class="icon"><use href="#i-moon"></use></svg>
+      </button>
+      <button class="btn btn-hear" data-action="open-hear" type="button">
+        <svg class="icon"><use href="#i-headphones"></use></svg>
+        <span>Hear mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <div id="view" class="view" aria-live="polite"></div>
+  </main>
+
+  <div class="mini-player" id="mini-player" hidden>
+    <button class="mini-art" data-action="goto-music" aria-label="Open music player" type="button">
+      <span class="mini-art-bars"><i></i><i></i><i></i></span>
+    </button>
+    <button class="mini-info" data-action="goto-music" type="button">
+      <span class="mini-title" id="mini-title">Nothing playing</span>
+      <span class="mini-sub" id="mini-sub">Add your workout mix</span>
+    </button>
+    <div class="mini-controls">
+      <button class="icon-btn ghost small" data-action="music-toggle" aria-label="Play or pause music" type="button"><svg class="icon" id="mini-play-icon"><use href="#i-play"></use></svg></button>
+      <button class="icon-btn ghost small" data-action="music-next" aria-label="Next track" type="button"><svg class="icon"><use href="#i-skip-forward"></use></svg></button>
+    </div>
+    <span class="mini-progress"><i id="mini-progress-bar"></i></span>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a class="bottom-item" data-nav="home" href="#/home"><svg class="icon"><use href="#i-home"></use></svg><span>Home</span></a>
+    <a class="bottom-item" data-nav="activity" href="#/activity"><svg class="icon"><use href="#i-activity"></use></svg><span>Activity</span></a>
+    <a class="bottom-item bottom-item-main" data-nav="timer" href="#/timer"><span class="bottom-main-btn"><svg class="icon"><use href="#i-timer"></use></svg></span><span>Timer</span></a>
+    <a class="bottom-item" data-nav="plans" href="#/plans"><svg class="icon"><use href="#i-clipboard"></use></svg><span>Plans</span></a>
+    <button class="bottom-item" data-action="open-more" type="button"><svg class="icon"><use href="#i-grid"></use></svg><span>More</span></button>
+  </nav>
+
+  <div class="overlay-root" id="overlay-root"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="assertive"></div>
+  <div class="global-caption" data-speech-caption id="global-caption" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Pulse needs JavaScript to track your movement, timers and training plans.</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
